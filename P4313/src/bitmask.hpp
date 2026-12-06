@@ -6,8 +6,30 @@
 
 namespace std {
     // TODO(ask): if the lookup is an issue, it possiblie to do some compiler change, and add a new type of enums that have bitmask operators? eg `bitmask class {}`
-    // TODO(ask): can we inherite enum eg class enum A : enum B? why not , i thik it should be available also in C++ for extending enums.
-    // TODO: validate that the enum flags values are not colliding and can be used as flags
+    //            It's going to be very hard sell to steering comieete, because it can be done in library, bitmask keyword may trump over existing code.
+    // TODO(ask): can we inherite enum eg class enum A : class enum B? why not , i thik it should be available also in C++ for extending enums.
+    enum class A {
+      None = 0,
+      READ = 1,
+      WRITE = 2,
+      EXEC = 4,
+      RW = 3,
+      RWE = 7,
+    };
+
+    // enum class B : A {
+    //   // aaaaa,
+    //   // bbbbb,
+    //   // continue enumation from Class A
+    //   CCCCCC = 3,
+    //   DDDDDD = 4,
+    // };
+    
+
+
+    // TODO(ask): validate that the enum flags values are not colliding and can be used as flags
+    //            provide unique annotation(?) to assert that values are a power of 2
+    //            maybe add an annotation(?) to that it's a possible combination of other bitmask values.
     struct BitmaskType {
         static consteval auto on_complete(std::meta::info ty) -> void {
             if (!is_scoped_enum_type(ty)) {
