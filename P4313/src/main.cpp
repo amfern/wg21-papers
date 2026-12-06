@@ -13,7 +13,7 @@ enum class C{x,y};
 int main() {
     // auto perm1 = A::x | A::y;
   
-  auto perm2 = A::x | A::z | A::y;
+    auto perm2 = A::x | A::z | A::y;
     assert((perm2 & A::xy) == A::xy);
 
     A a1=A::x | A::y;
